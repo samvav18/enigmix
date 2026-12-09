@@ -1,30 +1,66 @@
 [
-  {
-    "id": 1,
-    "category": "riddle",
-    "clue": "I have keys but open no locks. What am I?",
-    "answer": "PIANO",
-    "acceptedAnswers": []
-  },
-  {
-    "id": 2,
-    "category": "math",
-    "clue": "3 + 5 = ? (spell the answer)",
-    "answer": "EIGHTTT",
-    "acceptedAnswers": []
-  },
-  {
-    "id": 3,
-    "category": "gk",
-    "clue": "The capital city  of Japan.",
-    "answer": "TOKYO",
-    "acceptedAnswers": []
-  },
-  {
-    "id": 4,
-    "category": "riddle",
-    "clue": "The more you take, the more you leave behind. What am I?",
-    "answer": "STEPS",
-    "acceptedAnswers": ["FOOTSTEPS"]
-  }
+  { "id": 44, "category": "riddle", "clue": "I have hands but can't clap. What am I?", "answer": "CLOCK", "acceptedAnswers": [] },
+  { "id": 46, "category": "riddle", "clue": "I speak without a mouth and answer without ears. What am I?", "answer": "ECHO", "acceptedAnswers": [] },
+  { "id": 5, "category": "math", "clue": "7 × 8 − 44 = ? (spell the answer)", "answer": "TWELVE", "acceptedAnswers": [] },
+  { "id": 3, "category": "gk", "clue": "The capital city of Japan.", "answer": "TOKYO", "acceptedAnswers": [] },
+  { "id": 12, "category": "idiom", "clue": "Spill the ___ : reveal a secret.", "answer": "BEANS", "acceptedAnswers": [] },
+  { "id": 49, "category": "movie", "clue": "The grumpy green ogre who lives in a swamp, star of a DreamWorks animated film.", "answer": "SHREK", "acceptedAnswers": [] },
+  { "id": 19, "category": "proverb", "clue": "A rolling stone gathers no ___ .", "answer": "MOSS", "acceptedAnswers": [] },
+  { "id": 30, "category": "history", "clue": "The 'unsinkable' ship that hit an iceberg and sank on its maiden voyage in 1912.", "answer": "TITANIC", "acceptedAnswers": [] },
+  { "id": 35, "category": "meme", "clue": "The Shiba Inu meme dog ('such wow, much coin') that inspired a cryptocurrency.", "answer": "DOGE", "acceptedAnswers": [] },
+  { "id": 40, "category": "music", "clue": "The Liverpool band of Lennon, McCartney, Harrison and Starr.", "answer": "BEATLES", "acceptedAnswers": [] },
+
+  { "id": 1, "category": "riddle", "clue": "I have keys but open no locks. What am I?", "answer": "PIANO", "acceptedAnswers": [] },
+  { "id": 2, "category": "math", "clue": "3 + 5 = ? (spell the answer)", "answer": "EIGHT", "acceptedAnswers": [] },
+  { "id": 24, "category": "gk", "clue": "The largest planet in our solar system.", "answer": "JUPITER", "acceptedAnswers": [] },
+  { "id": 13, "category": "idiom", "clue": "Once in a blue ___ : very rarely.", "answer": "MOON", "acceptedAnswers": [] },
+  { "id": 50, "category": "movie", "clue": "The pull-string cowboy doll who is Buzz Lightyear's best friend in Toy Story.", "answer": "WOODY", "acceptedAnswers": [] },
+  { "id": 20, "category": "proverb", "clue": "Actions speak louder than ___ .", "answer": "WORDS", "acceptedAnswers": [] },
+  { "id": 31, "category": "history", "clue": "The German city that was split by a famous wall until 1989.", "answer": "BERLIN", "acceptedAnswers": [] },
+  { "id": 36, "category": "meme", "clue": "Skibidi ___ : the viral animated series about singing heads popping out of porcelain.", "answer": "TOILET", "acceptedAnswers": [] },
+  { "id": 41, "category": "music", "clue": "Detroit rapper with the alter ego 'Slim Shady'; his stage name comes from his initials, M&M.", "answer": "EMINEM", "acceptedAnswers": [] },
+
+  
+  { "id": 9, "category": "math", "clue": "Solve for x: 3x + 7 = 28 (spell the answer)", "answer": "SEVEN", "acceptedAnswers": [] },
+  { "id": 27, "category": "gk", "clue": "The capital of Australia (hint: it is not Sydney).", "answer": "CANBERRA", "acceptedAnswers": [] },
+  { "id": 14, "category": "idiom", "clue": "Don't count your chickens before they ___.", "answer": "HATCH", "acceptedAnswers": [] },
+  { "id": 51, "category": "movie", "clue": "The fictional city protected by Batman.", "answer": "GOTHAM", "acceptedAnswers": [] },
+  { "id": 21, "category": "proverb", "clue": "Too many cooks spoil the ___ .", "answer": "BROTH", "acceptedAnswers": [] },
+  { "id": 32, "category": "history", "clue": "The Italian explorer who sailed for Spain in 1492 and reached the Americas.", "answer": "COLUMBUS", "acceptedAnswers": [] },
+  { "id": 37, "category": "meme", "clue": "Slang acronym for 'greatest of all time', which is also a farm animal.", "answer": "GOAT", "acceptedAnswers": [] },
+  { "id": 42, "category": "music", "clue": "Swedish pop group whose name is made from its four members' first initials.", "answer": "ABBA", "acceptedAnswers": [] },
+
+  { "id": 43, "category": "riddle", "clue": "I get wetter the more I dry. What am I?", "answer": "TOWEL", "acceptedAnswers": [] },
+  { "id": 7, "category": "math", "clue": "15% of 200 = ? (spell the answer)", "answer": "THIRTY", "acceptedAnswers": [] },
+  { "id": 25, "category": "gk", "clue": "The hardest natural substance on Earth.", "answer": "DIAMOND", "acceptedAnswers": [] },
+  { "id": 15, "category": "idiom", "clue": "Kill two birds with one ___ .", "answer": "STONE", "acceptedAnswers": [] },
+  { "id": 52, "category": "movie", "clue": "The genius billionaire in a red-and-gold armored suit, played by Robert Downey Jr.", "answer": "IRONMAN", "acceptedAnswers": [] },
+  { "id": 22, "category": "proverb", "clue": "The early bird catches the ___ .", "answer": "WORM", "acceptedAnswers": [] },
+  { "id": 33, "category": "history", "clue": "The pharaohs of Egypt were buried in giant tombs shaped like this.", "answer": "PYRAMID", "acceptedAnswers": [] },
+  { "id": 38, "category": "meme", "clue": "The classic bait-and-switch link prank is called a Rick___ .", "answer": "ROLL", "acceptedAnswers": [] },
+
+  { "id": 47, "category": "riddle", "clue": "I have a neck but no head. What am I?", "answer": "BOTTLE", "acceptedAnswers": [] },
+  { "id": 11, "category": "math", "clue": "What is the first prime number after 7? (spell the answer)", "answer": "ELEVEN", "acceptedAnswers": [] },
+  { "id": 28, "category": "gk", "clue": "The animal nicknamed the 'ship of the desert'.", "answer": "CAMEL", "acceptedAnswers": [] },
+  { "id": 16, "category": "idiom", "clue": "A blessing in ___ : a good thing that seemed bad at first.", "answer": "DISGUISE", "acceptedAnswers": [] },
+  { "id": 53, "category": "movie", "clue": "The young lion cub who grows up to be king in Disney's The Lion King.", "answer": "SIMBA", "acceptedAnswers": [] },
+  { "id": 23, "category": "proverb", "clue": "Honesty is the best ___ .", "answer": "POLICY", "acceptedAnswers": [] },
+  { "id": 34, "category": "history", "clue": "The French emperor who was finally defeated at Waterloo in 1815.", "answer": "NAPOLEON", "acceptedAnswers": [] },
+  { "id": 39, "category": "meme", "clue": "Gen Z slang 'rizz' is short for this word meaning personal charm.", "answer": "CHARISMA", "acceptedAnswers": [] },
+
+  { "id": 4, "category": "riddle", "clue": "The more you take, the more you leave behind. What am I?", "answer": "STEPS", "acceptedAnswers": [] },
+  { "id": 6, "category": "math", "clue": "The square root of 81, plus 6. (spell the answer)", "answer": "FIFTEEN", "acceptedAnswers": [] },
+  { "id": 26, "category": "gk", "clue": "The river that flows through Egypt and was central to its ancient civilization.", "answer": "NILE", "acceptedAnswers": [] },
+  { "id": 17, "category": "idiom", "clue": "The elephant in the ___ : an obvious problem nobody mentions.", "answer": "ROOM", "acceptedAnswers": [] },
+  { "id": 54, "category": "movie", "clue": "The tiny green Jedi master from Star Wars who speaks in reversed sentences.", "answer": "YODA", "acceptedAnswers": [] },
+
+  { "id": 48, "category": "riddle", "clue": "What can you catch, but never throw?", "answer": "COLD", "acceptedAnswers": [] },
+  { "id": 8, "category": "math", "clue": "2³ × 5 = ? (spell the answer)", "answer": "FORTY", "acceptedAnswers": [] },
+  { "id": 29, "category": "gk", "clue": "The smallest country in the world by area, surrounded by Rome.", "answer": "VATICAN", "acceptedAnswers": [] },
+  { "id": 18, "category": "idiom", "clue": "Barking up the wrong ___ .", "answer": "TREE", "acceptedAnswers": [] },
+  { "id": 55, "category": "movie", "clue": "Darth ___ : the black-armored Sith Lord who is Luke Skywalker's father.", "answer": "VADER", "acceptedAnswers": [] },
+
+  { "id": 45, "category": "riddle", "clue": "The more of me there is, the less you can see. What am I?", "answer": "DARKNESS", "acceptedAnswers": [] },
+  { "id": 10, "category": "math", "clue": "The angles of a triangle add up to 180°. Half of that is...? (spell it)", "answer": "NINETY", "acceptedAnswers": [] },
+  { "id": 56, "category": "movie", "clue": "The 1975 Bollywood classic about Jai and Veeru and the villain Gabbar Singh.", "answer": "SHOLAY", "acceptedAnswers": [] }
 ]

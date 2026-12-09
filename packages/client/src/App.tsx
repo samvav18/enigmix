@@ -35,10 +35,16 @@ function loadSaved(puzzleId: number): Saved | null {
   }
 }
 
-const CATEGORY: Record<string, { icon: string; label: string }> = {
-  riddle: { icon: "🧩", label: "Riddle" },
-  math: { icon: "➗", label: "Math" },
-  gk: { icon: "🌍", label: "General Knowledge" },
+const CATEGORY: Record<string, { label: string }> = {
+  riddle: { label: "Riddle" },
+  math: { label: "Math" },
+  gk: { label: "General Knowledge" },
+  idiom: { label: "Idiom" },
+  proverb: { label: "Proverb" },
+  history: { label: "History" },
+  meme: { label: "Meme" },
+  music: { label: "Music" },
+  movie: { label: "Movie" },
 };
 
 export default function App() {
