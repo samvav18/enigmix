@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import type { LetterStatus } from "@riddle/shared";
 import "./App.css";
 
@@ -207,7 +207,7 @@ useEffect(() => {
         <div className="clue-foot">The answer has {puzzle.length} letters</div>
       </section>
 
-      <div className="board">
+      <div className="board" style={{ "--len": puzzle.length } as CSSProperties}>
         {rows.map((row, r) => (
           <div className={`row ${row.active && shake ? "shake" : ""}`} key={r}>
             {Array.from({ length: puzzle.length }, (_, c) => (

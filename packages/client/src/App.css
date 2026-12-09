@@ -111,7 +111,7 @@ body {
   --bg: var(--card);
   --filled-bg: var(--card);
   --fg: var(--ink);
-  width: clamp(46px, 13vw, 60px);
+  width: min(60px, calc((min(100vw, 460px) - 32px - (var(--len) - 1) * 10px) / var(--len)));
   aspect-ratio: 1;
   display: flex;
   align-items: center;

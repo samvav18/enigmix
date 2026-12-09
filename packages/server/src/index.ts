@@ -7,7 +7,9 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import puzzles from "./puzzles.json" with { type: "json" };
 
-const MAX_GUESSES = 3;
+function maxGuessesFor(length: number) {
+  return Math.max(3, length - 2);
+}
 const START_DATE = Date.UTC(2026, 11, 8); // Dec 8, 2026
 
 function getTodayPuzzle() {
@@ -26,7 +28,7 @@ app.get("/api/puzzle/today", async () => {
     category: p.category,
     clue: p.clue,
     length: p.answer.length,
-    maxGuesses: MAX_GUESSES,
+    maxGuesses: maxGuessesFor(p.answer.length),
   };
 });
 
@@ -39,12 +41,14 @@ app.post<{
   if (!puzzle) return reply.code(404).send({ error: "Puzzle not found" });
   if (typeof guess !== "string" || guess.length !== puzzle.answer.length)
     return reply.code(400).send({ error: "Wrong guess length" });
-  if (!Number.isInteger(attemptNumber) || attemptNumber < 1 || attemptNumber > MAX_GUESSES)
+
+  const maxGuesses = maxGuessesFor(puzzle.answer.length);
+  if (!Number.isInteger(attemptNumber) || attemptNumber < 1 || attemptNumber > maxGuesses)
     return reply.code(400).send({ error: "Invalid attempt number" });
 
   const result = scoreGuess(guess, puzzle.answer);
   const won = result.every((r) => r === "correct");
-  const finished = won || attemptNumber >= MAX_GUESSES;
+  const finished = won || attemptNumber >= maxGuesses;
 
   return {
     result,
