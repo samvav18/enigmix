@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "category": "riddle",
+    "clue": "I have keys but open no locks. What am I?",
+    "answer": "PIANO",
+    "acceptedAnswers": []
+  },
+  {
+    "id": 2,
+    "category": "math",
+    "clue": "3 + 5 = ? (spell the answer)",
+    "answer": "EIGHT",
+    "acceptedAnswers": []
+  },
+  {
+    "id": 3,
+    "category": "gk",
+    "clue": "The capital city of Japan.",
+    "answer": "TOKYO",
+    "acceptedAnswers": []
+  },
+  {
+    "id": 4,
+    "category": "riddle",
+    "clue": "The more you take, the more you leave behind. What am I?",
+    "answer": "STEPS",
+    "acceptedAnswers": ["FOOTSTEPS"]
+  }
+]
