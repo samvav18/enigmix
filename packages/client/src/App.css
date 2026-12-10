@@ -197,3 +197,4 @@ body {
   background: var(--blue);
   color: #fff;
 }
+.clue-foot.unlocked { color: var(--red); font-weight: 600; }

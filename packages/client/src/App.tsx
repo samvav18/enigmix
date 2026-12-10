@@ -6,7 +6,6 @@ type Puzzle = {
   id: number;
   category: string;
   clue: string;
-  length: number;
   maxGuesses: number;
 };
 
@@ -14,6 +13,7 @@ type GuessRow = { word: string; result: LetterStatus[] };
 
 const KEYS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 const RANK: Record<LetterStatus, number> = { absent: 0, present: 1, correct: 2 };
+const MAX_LEN = 8;
 
 const STORAGE_KEY = "enigmix-progress";
 
@@ -22,6 +22,7 @@ type Saved = {
   guesses: GuessRow[];
   state: "playing" | "won" | "lost";
   answer: string | null;
+  length: number | null;
 };
 
 function loadSaved(puzzleId: number): Saved | null {
@@ -45,14 +46,14 @@ const CATEGORY: Record<string, { label: string }> = {
   meme: { label: "Meme" },
   music: { label: "Music" },
   movie: { label: "Movie" },
+  tv: { label: "TV Show" },
+  science: { label: "Science" },
   celebrity: { label: "Celebrity" },
   lyrics: { label: "Music & Lyrics" },
   dialogue: { label: "Movie Dialogue" },
   fillblank: { label: "Fill in the Blank" },
   stock: { label: "Stock Market" },
   logic: { label: "Logic Puzzle" },
-  tv: { label: "TV Show" },
-  science: { label: "Science" },
 };
 
 export default function App() {
@@ -61,6 +62,7 @@ export default function App() {
   const [input, setInput] = useState("");
   const [state, setState] = useState<"playing" | "won" | "lost">("playing");
   const [answer, setAnswer] = useState<string | null>(null);
+  const [length, setLength] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [shake, setShake] = useState(false);
   const [pressed, setPressed] = useState<string | null>(null);
@@ -72,38 +74,39 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-  fetch("/api/puzzle/today")
-    .then((r) => r.json())
-    .then((p: Puzzle) => {
-      const saved = loadSaved(p.id);
-      if (saved) {
-        setGuesses(saved.guesses);
-        setState(saved.state);
-        setAnswer(saved.answer);
-      }
-      setPuzzle(p);
-    })
-    .catch(() => setError("Could not load the puzzle. Is the server running?"));
-}, []);
+    fetch("/api/puzzle/today")
+      .then((r) => r.json())
+      .then((p: Puzzle) => {
+        const saved = loadSaved(p.id);
+        if (saved) {
+          setGuesses(saved.guesses);
+          setState(saved.state);
+          setAnswer(saved.answer);
+          setLength(saved.length ?? null);
+        }
+        setPuzzle(p);
+      })
+      .catch(() => setError("Could not load the puzzle. Is the server running?"));
+  }, []);
 
-useEffect(() => {
-  if (!puzzle) return;
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ puzzleId: puzzle.id, guesses, state, answer })
-    );
-  } catch {
-    /* storage unavailable, ignore */
-  }
-}, [puzzle, guesses, state, answer]);
+  useEffect(() => {
+    if (!puzzle) return;
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ puzzleId: puzzle.id, guesses, state, answer, length })
+      );
+    } catch {
+      /* storage unavailable, ignore */
+    }
+  }, [puzzle, guesses, state, answer, length]);
 
   const addLetter = useCallback(
     (ch: string) => {
       setError("");
-      setInput((s) => (puzzle && s.length < puzzle.length ? s + ch : s));
+      setInput((s) => (s.length < (length ?? MAX_LEN) ? s + ch : s));
     },
-    [puzzle]
+    [length]
   );
 
   const erase = useCallback(() => {
@@ -118,8 +121,12 @@ useEffect(() => {
 
   const submit = useCallback(async () => {
     if (!puzzle || state !== "playing") return;
-    if (input.length !== puzzle.length) {
-      fail(`Needs ${puzzle.length} letters`);
+    if (input.length === 0) {
+      fail("Type your guess first");
+      return;
+    }
+    if (length !== null && input.length !== length) {
+      fail(`Needs ${length} letters`);
       return;
     }
     try {
@@ -140,33 +147,34 @@ useEffect(() => {
       setError("");
       setGuesses((g) => [...g, { word: input, result: data.result }]);
       setInput("");
+      if (typeof data.length === "number") setLength(data.length);
       if (data.won) setState("won");
       else if (data.finished) setState("lost");
       if (data.answer) setAnswer(data.answer);
     } catch {
       fail("Could not reach the server");
     }
-  }, [puzzle, state, input, guesses.length, fail]);
+  }, [puzzle, state, input, length, guesses.length, fail]);
 
   useEffect(() => {
-  const onKey = (e: KeyboardEvent) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (state !== "playing") return;
-    if (e.key === "Enter") {
-      flashKey("ENTER");
-      submit();
-    } else if (e.key === "Backspace") {
-      flashKey("⌫");
-      erase();
-    } else if (/^[a-zA-Z]$/.test(e.key)) {
-      const k = e.key.toUpperCase();
-      flashKey(k);
-      addLetter(k);
-    }
-  };
-  window.addEventListener("keydown", onKey);
-  return () => window.removeEventListener("keydown", onKey);
-}, [submit, addLetter, erase, flashKey, state]);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (state !== "playing") return;
+      if (e.key === "Enter") {
+        flashKey("ENTER");
+        submit();
+      } else if (e.key === "Backspace") {
+        flashKey("⌫");
+        erase();
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        const k = e.key.toUpperCase();
+        flashKey(k);
+        addLetter(k);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [submit, addLetter, erase, flashKey, state]);
 
   // best known status per letter, for the keyboard colors
   const letterStatus: Record<string, LetterStatus> = {};
@@ -203,6 +211,13 @@ useEffect(() => {
     return { letters: "", result: null, active: false };
   });
 
+  // how many tiles to draw in a row
+  const tileCount = (row: { letters: string; active: boolean }) => {
+    if (length !== null) return length;
+    if (row.active) return Math.min(MAX_LEN, row.letters.length + 1);
+    return row.letters.length || 5; // empty future rows: neutral placeholder
+  };
+
   return (
     <div className="app">
       <header className="top">
@@ -218,13 +233,20 @@ useEffect(() => {
       <section className="clue-card">
         <div className="chip">{cat.label}</div>
         <p className="clue-text">{puzzle.clue}</p>
-        <div className="clue-foot">The answer has {puzzle.length} letters</div>
+        <div className={`clue-foot ${length !== null ? "unlocked" : ""}`}>
+          {length !== null
+            ? `Hint unlocked: the answer has ${length} letters`
+            : "The letter count unlocks on your last chance"}
+        </div>
       </section>
 
-      <div className="board" style={{ "--len": puzzle.length } as CSSProperties}>
+      <div
+        className="board"
+        style={{ "--len": length ?? MAX_LEN } as CSSProperties}
+      >
         {rows.map((row, r) => (
           <div className={`row ${row.active && shake ? "shake" : ""}`} key={r}>
-            {Array.from({ length: puzzle.length }, (_, c) => (
+            {Array.from({ length: tileCount(row) }, (_, c) => (
               <div
                 key={c}
                 className={`tile ${row.result ? row.result[c] : ""} ${
@@ -245,7 +267,7 @@ useEffect(() => {
         <div className={`result ${state}`}>
           {state === "won" ? (
             <>
-              🎉 Solved in {guesses.length} {guesses.length === 1 ? "guess" : "guesses"}!
+              Solved in {guesses.length} {guesses.length === 1 ? "guess" : "guesses"}!
             </>
           ) : (
             <>
