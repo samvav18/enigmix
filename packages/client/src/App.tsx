@@ -45,6 +45,12 @@ const CATEGORY: Record<string, { label: string }> = {
   meme: { label: "Meme" },
   music: { label: "Music" },
   movie: { label: "Movie" },
+  celebrity: { label: "Celebrity" },
+  lyrics: { label: "Music & Lyrics" },
+  dialogue: { label: "Movie Dialogue" },
+  fillblank: { label: "Fill in the Blank" },
+  stock: { label: "Stock Market" },
+  logic: { label: "Logic Puzzle" },
 };
 
 export default function App() {
@@ -184,7 +190,7 @@ useEffect(() => {
       </div>
     );
 
-  const cat = CATEGORY[puzzle.category] ?? { icon: "✨", label: puzzle.category };
+  const cat = CATEGORY[puzzle.category] ?? { label: puzzle.category };
   const chancesLeft = puzzle.maxGuesses - guesses.length;
 
   const rows = Array.from({ length: puzzle.maxGuesses }, (_, r) => {
