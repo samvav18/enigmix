@@ -7,9 +7,28 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import puzzles from "./puzzles.json" with { type: "json" };
 
-function maxGuessesFor(length: number) {
-  return Math.max(3, length - 2);
+for (const p of puzzles) {
+  if (!/^[A-Z]{3,8}$/.test(p.answer))
+    throw new Error(`Puzzle ${p.id}: answer "${p.answer}" must be 3-8 letters, A-Z only`);
 }
+if (new Set(puzzles.map((p) => p.id)).size !== puzzles.length)
+  throw new Error("Duplicate puzzle ids in puzzles.json");
+
+// Refuse to start if a puzzle is malformed
+for (const p of puzzles) {
+  if (!/^[A-Z]{3,8}$/.test(p.answer))
+    throw new Error(`Puzzle ${p.id}: answer "${p.answer}" must be 3-8 letters, A-Z only`);
+}
+if (new Set(puzzles.map((p) => p.id)).size !== puzzles.length)
+  throw new Error("Duplicate puzzle ids in puzzles.json");
+
+const TWO_CHANCE_CATEGORIES = new Set(["math", "science", "logic", "history"]);
+
+function maxGuessesFor(p: { category: string; chances?: number }) {
+  const base = p.chances ?? (TWO_CHANCE_CATEGORIES.has(p.category) ? 2 : 3);
+  return Math.min(3, Math.max(1, base));
+}
+
 const START_DATE = Date.UTC(2026, 11, 8); // Dec 8, 2026
 
 function getTodayPuzzle() {
@@ -28,7 +47,7 @@ app.get("/api/puzzle/today", async () => {
     category: p.category,
     clue: p.clue,
     length: p.answer.length,
-    maxGuesses: maxGuessesFor(p.answer.length),
+    maxGuesses: maxGuessesFor(p),
   };
 });
 
@@ -42,7 +61,7 @@ app.post<{
   if (typeof guess !== "string" || guess.length !== puzzle.answer.length)
     return reply.code(400).send({ error: "Wrong guess length" });
 
-  const maxGuesses = maxGuessesFor(puzzle.answer.length);
+  const maxGuesses = maxGuessesFor(puzzle);
   if (!Number.isInteger(attemptNumber) || attemptNumber < 1 || attemptNumber > maxGuesses)
     return reply.code(400).send({ error: "Invalid attempt number" });
 

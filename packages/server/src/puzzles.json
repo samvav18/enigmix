@@ -1,12 +1,12 @@
 [
   { "id": 5, "category": "math", "clue": "Calculate 3 to the power of 4, minus 2 to the power of 6, plus 3. Spell the answer.", "answer": "TWENTY", "acceptedAnswers": [] },
   { "id": 44, "category": "riddle", "clue": "I have a face and two hands but no arms or legs, and I usually hang on a wall. What am I?", "answer": "CLOCK", "acceptedAnswers": [] },
+  { "id": 2, "category": "math", "clue": "I am thinking of a number. Double it, add 14, and you get 50. What was my original number? Spell the answer.", "answer": "EIGHTEEN", "acceptedAnswers": [] },
   { "id": 3, "category": "gk", "clue": "Which country was formerly known as Ceylon?", "answer": "SRILANKA", "acceptedAnswers": [] },
   { "id": 49, "category": "movie", "clue": "The grumpy green ogre who lives in a swamp, star of a DreamWorks animated film.", "answer": "SHREK", "acceptedAnswers": [] },
   { "id": 12, "category": "idiom", "clue": "To face a difficult or unpleasant situation bravely: Take the bull by the ___.", "answer": "HORNS", "acceptedAnswers": [] },
   { "id": 19, "category": "proverb", "clue": "A rolling stone gathers no ___ .", "answer": "MOSS", "acceptedAnswers": [] },
   { "id": 30, "category": "history", "clue": "The 'unsinkable' ship that hit an iceberg and sank on its maiden voyage in 1912.", "answer": "TITANIC", "acceptedAnswers": [] },
-  { "id": 2, "category": "math", "clue": "I am thinking of a number. Double it, add 14, and you get 50. What was my original number? Spell the answer.", "answer": "EIGHTEEN", "acceptedAnswers": [] },
   { "id": 35, "category": "meme", "clue": "The Shiba Inu meme dog ('such wow, much coin') that inspired a cryptocurrency.", "answer": "DOGE", "acceptedAnswers": [] },
   { "id": 65, "category": "logic", "clue": "Two fathers and two sons go fishing. Each catches one fish, but they bring home only three fish. What is the smallest number of people in the group? (spell the answer)", "answer": "THREE", "acceptedAnswers": [] },
   { "id": 70, "category": "stock", "clue": "You buy a stock for $100 and sell it for $120. Later, you buy it again for $130 and sell it for $150. What is your total profit in dollars? (spell the answer)", "answer": "FORTY", "acceptedAnswers": [] },
