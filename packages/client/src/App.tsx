@@ -51,6 +51,8 @@ const CATEGORY: Record<string, { label: string }> = {
   fillblank: { label: "Fill in the Blank" },
   stock: { label: "Stock Market" },
   logic: { label: "Logic Puzzle" },
+  tv: { label: "TV Show" },
+  science: { label: "Science" },
 };
 
 export default function App() {
