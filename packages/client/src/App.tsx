@@ -13,9 +13,10 @@ type GuessRow = { word: string; result: LetterStatus[] };
 
 const KEYS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 const RANK: Record<LetterStatus, number> = { absent: 0, present: 1, correct: 2 };
-const MAX_LEN = 8;
+const MAX_LEN = 12;
 
-const STORAGE_KEY = "enigmix-progress";
+const STORAGE_KEY = "mastisk-progress";
+const HELP_KEY = "mastisk-seen-help";
 
 type Saved = {
   puzzleId: number;
@@ -66,6 +67,13 @@ export default function App() {
   const [error, setError] = useState("");
   const [shake, setShake] = useState(false);
   const [pressed, setPressed] = useState<string | null>(null);
+  const [showHelp, setShowHelp] = useState(() => {
+    try {
+      return !localStorage.getItem(HELP_KEY);
+    } catch {
+      return true;
+    }
+  });
 
   const fail = useCallback((msg: string) => {
     setError(msg);
@@ -100,6 +108,24 @@ export default function App() {
       /* storage unavailable, ignore */
     }
   }, [puzzle, guesses, state, answer, length]);
+
+  const closeHelp = useCallback(() => {
+    setShowHelp(false);
+    try {
+      localStorage.setItem(HELP_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!showHelp) return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeHelp();
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => window.removeEventListener("keydown", onEsc);
+  }, [showHelp, closeHelp]);
 
   const addLetter = useCallback(
     (ch: string) => {
@@ -160,6 +186,7 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (state !== "playing") return;
+      if (showHelp) return;
       if (e.key === "Enter") {
         flashKey("ENTER");
         submit();
@@ -174,7 +201,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [submit, addLetter, erase, flashKey, state]);
+  }, [submit, addLetter, erase, flashKey, state, showHelp]);
 
   // best known status per letter, for the keyboard colors
   const letterStatus: Record<string, LetterStatus> = {};
@@ -187,7 +214,7 @@ export default function App() {
   }
 
   const pressKey = (k: string) => {
-    if (state !== "playing") return;
+    if (state !== "playing" || showHelp) return;
     if (k === "ENTER") submit();
     else if (k === "⌫") erase();
     else addLetter(k);
@@ -203,18 +230,27 @@ export default function App() {
   const cat = CATEGORY[puzzle.category] ?? { label: puzzle.category };
   const chancesLeft = puzzle.maxGuesses - guesses.length;
 
-    // tile size is based on the widest row, so long blind guesses never overflow
+  // tile size is based on the widest row, so long blind guesses never overflow
   const cols = Math.max(5, length ?? 0, ...guesses.map((g) => g.word.length));
 
   return (
     <div className="app">
       <header className="top">
-        <h1 className="logo">Enig<span>Mix</span></h1>
-        <div className="chances" aria-label={`${chancesLeft} chances left`}>
-          <span className="chances-label">Chances</span>
-          {Array.from({ length: puzzle.maxGuesses }, (_, i) => (
-            <span key={i} className={`orb ${i < chancesLeft ? "on" : ""}`} />
-          ))}
+        <h1 className="logo">Mas<span>Tisk</span></h1>
+        <div className="top-right">
+          <div className="chances" aria-label={`${chancesLeft} chances left`}>
+            <span className="chances-label">Chances</span>
+            {Array.from({ length: puzzle.maxGuesses }, (_, i) => (
+              <span key={i} className={`orb ${i < chancesLeft ? "on" : ""}`} />
+            ))}
+          </div>
+          <button
+            className="help-btn"
+            onClick={() => setShowHelp(true)}
+            aria-label="How to play"
+          >
+            ?
+          </button>
         </div>
       </header>
 
@@ -228,7 +264,7 @@ export default function App() {
         </div>
       </section>
 
-            <div className="board" style={{ "--len": cols } as CSSProperties}>
+      <div className="board" style={{ "--len": cols } as CSSProperties}>
         {guesses.map((g, r) => (
           <div className="row" key={r}>
             {g.word.split("").map((ch, c) => (
@@ -251,9 +287,7 @@ export default function App() {
               {input.length === 0 && (
                 <span className="blind-placeholder">Type your guess…</span>
               )}
-              
             </div>
-            
           ) : (
             <div className={`row ${shake ? "shake" : ""}`}>
               {Array.from({ length }, (_, c) => (
@@ -317,6 +351,47 @@ export default function App() {
           </div>
         ))}
       </div>
+
+      {showHelp && (
+        <div className="modal-backdrop" onClick={closeHelp}>
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="How to play"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-stamp">Case rules</div>
+            <h2>How to play</h2>
+            <ol className="rules">
+              <li>
+                Read the clue. It can be a riddle, a math problem, a GK question,
+                a fill in the blank, and more.
+              </li>
+              <li>
+                Type your answer and press <strong>Enter</strong>. It must be a real word.
+              </li>
+              <li>
+                You get <strong>3 chances</strong>. Math, science, logic and history
+                give <strong>2</strong>.
+              </li>
+              <li>
+                After each guess, a <span className="sw yellow">yellow</span> letter is
+                in the answer, and a <span className="sw red">red</span> letter is not.
+                Positions are never shown.
+              </li>
+              <li>
+                The number of letters is hidden at first. It unlocks on your
+                <strong> last chance</strong>, and your final guess must match it.
+              </li>
+              <li>A new puzzle arrives every day.</li>
+            </ol>
+            <button className="modal-btn" onClick={closeHelp}>
+              Got it, let's play
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

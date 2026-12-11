@@ -8,10 +8,12 @@ import wordListPath from "word-list";
 import { fileURLToPath } from "node:url";
 import puzzles from "./puzzles.json" with { type: "json" };
 
+const MAX_LEN = 12; // longest answer/guess allowed
+
 // Refuse to start if a puzzle is malformed
 for (const p of puzzles) {
-  if (!/^[A-Z]{3,8}$/.test(p.answer))
-    throw new Error(`Puzzle ${p.id}: answer "${p.answer}" must be 3-8 letters, A-Z only`);
+  if (!new RegExp(`^[A-Z]{3,${MAX_LEN}}$`).test(p.answer))
+    throw new Error(`Puzzle ${p.id}: answer "${p.answer}" must be 3-${MAX_LEN} letters, A-Z only`);
 }
 if (new Set(puzzles.map((p) => p.id)).size !== puzzles.length)
   throw new Error("Duplicate puzzle ids in puzzles.json");
@@ -24,7 +26,7 @@ const dictionary = new Set(
     .readFileSync(wordListPath, "utf8")
     .split("\n")
     .map((w) => w.trim().toUpperCase())
-    .filter((w) => w.length >= 3 && w.length <= 8)
+    .filter((w) => w.length >= 3 && w.length <= MAX_LEN)
 );
 
 // Extra accepted words: slang and common names. Add to this whenever a tester says "X was rejected".
@@ -39,7 +41,7 @@ const EXTRA_WORDS = [
   "RIZZ", "GOAT", "MEME", "SKIBIDI", "YEET", "VIBE", "NOOB", "EMOJI",
 ];
 for (const w of EXTRA_WORDS) {
-  if (w.length >= 3 && w.length <= 8) dictionary.add(w);
+  if (w.length >= 3 && w.length <= MAX_LEN) dictionary.add(w);
 }
 // Every puzzle answer is also an accepted word
 for (const p of puzzles) dictionary.add(p.answer);
@@ -120,8 +122,8 @@ app.post<{
   const puzzle = puzzles.find((p) => p.id === puzzleId);
 
   if (!puzzle) return reply.code(404).send({ error: "Puzzle not found" });
-  if (typeof guess !== "string" || !/^[A-Za-z]{3,8}$/.test(guess))
-    return reply.code(400).send({ error: "Guess must be 3-8 letters" });
+  if (typeof guess !== "string" || !new RegExp(`^[A-Za-z]{3,${MAX_LEN}}$`).test(guess))
+    return reply.code(400).send({ error: `Guess must be 3-${MAX_LEN} letters` });
 
   const maxGuesses = maxGuessesFor(puzzle);
   if (!Number.isInteger(attemptNumber) || attemptNumber < 1 || attemptNumber > maxGuesses)
