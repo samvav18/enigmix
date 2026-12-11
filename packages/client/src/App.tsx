@@ -203,20 +203,8 @@ export default function App() {
   const cat = CATEGORY[puzzle.category] ?? { label: puzzle.category };
   const chancesLeft = puzzle.maxGuesses - guesses.length;
 
-  const rows = Array.from({ length: puzzle.maxGuesses }, (_, r) => {
-    if (r < guesses.length)
-      return { letters: guesses[r].word, result: guesses[r].result, active: false };
-    if (r === guesses.length && state === "playing")
-      return { letters: input, result: null, active: true };
-    return { letters: "", result: null, active: false };
-  });
-
-  // how many tiles to draw in a row
-  const tileCount = (row: { letters: string; active: boolean }) => {
-    if (length !== null) return length;
-    if (row.active) return Math.min(MAX_LEN, row.letters.length + 1);
-    return row.letters.length || 5; // empty future rows: neutral placeholder
-  };
+    // tile size is based on the widest row, so long blind guesses never overflow
+  const cols = Math.max(5, length ?? 0, ...guesses.map((g) => g.word.length));
 
   return (
     <div className="app">
@@ -240,25 +228,46 @@ export default function App() {
         </div>
       </section>
 
-      <div
-        className="board"
-        style={{ "--len": length ?? MAX_LEN } as CSSProperties}
-      >
-        {rows.map((row, r) => (
-          <div className={`row ${row.active && shake ? "shake" : ""}`} key={r}>
-            {Array.from({ length: tileCount(row) }, (_, c) => (
+            <div className="board" style={{ "--len": cols } as CSSProperties}>
+        {guesses.map((g, r) => (
+          <div className="row" key={r}>
+            {g.word.split("").map((ch, c) => (
               <div
                 key={c}
-                className={`tile ${row.result ? row.result[c] : ""} ${
-                  row.letters[c] ? "filled" : ""
-                } ${row.active && c === row.letters.length ? "cursor" : ""}`}
-                style={{ animationDelay: row.result ? `${c * 0.15}s` : undefined }}
+                className={`tile ${g.result[c]}`}
+                style={{ animationDelay: `${c * 0.15}s` }}
               >
-                {row.letters[c] ?? ""}
+                {ch}
               </div>
             ))}
           </div>
         ))}
+
+        {state === "playing" &&
+          (length === null ? (
+            <div className={`blind-line ${shake ? "shake" : ""}`}>
+              <span>{input}</span>
+              <span className="caret" />
+              {input.length === 0 && (
+                <span className="blind-placeholder">Type your guess…</span>
+              )}
+              
+            </div>
+            
+          ) : (
+            <div className={`row ${shake ? "shake" : ""}`}>
+              {Array.from({ length }, (_, c) => (
+                <div
+                  key={c}
+                  className={`tile ${input[c] ? "filled" : ""} ${
+                    c === input.length ? "cursor" : ""
+                  }`}
+                >
+                  {input[c] ?? ""}
+                </div>
+              ))}
+            </div>
+          ))}
       </div>
 
       <div className={`toast ${error ? "show" : ""}`}>{error}</div>

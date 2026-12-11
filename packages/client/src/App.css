@@ -105,7 +105,39 @@ body {
 
 /* board */
 .board { display: grid; gap: 10px; justify-content: center; }
+.blind-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 14px;
+  border-bottom: 3px solid var(--blue);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.caret {
+  width: 3px;
+  height: 34px;
+  margin-left: 3px;
+  background: var(--blue);
+  animation: blink 1s steps(1) infinite;
+}
+.blind-placeholder {
+  margin-left: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--grey);
+}
+@keyframes blink { 50% { opacity: 0; } }
 .row { display: flex; gap: 10px; justify-content: center; }
+
+.blind-note { margin: 8px 0 0; font-size: 12px; color: var(--grey); text-align: center; }
 
 .tile {
   --bg: var(--card);

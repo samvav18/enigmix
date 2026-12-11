@@ -22,26 +22,22 @@ function maxGuessesFor(p: { category: string; chances?: number }) {
   return Math.min(3, Math.max(1, base));
 }
 
-// Scores a guess of ANY length (1-8) against the answer.
-// The result has one entry per letter the player typed.
-function scoreBlind(guess: string, answer: string): LetterStatus[] {
-  const g = guess.toUpperCase();
-  const a = answer.toUpperCase();
-  const result: LetterStatus[] = Array(g.length).fill("absent");
+// Blind round: only "in the word" (present) or "not in the word" (absent).
+// No positional info. Duplicates are limited to how many times the answer has the letter.
+function scoreLetters(guess: string, answer: string): LetterStatus[] {
   const remaining: Record<string, number> = {};
+  for (const ch of answer.toUpperCase()) remaining[ch] = (remaining[ch] ?? 0) + 1;
 
-  for (let i = 0; i < a.length; i++) {
-    if (i < g.length && g[i] === a[i]) result[i] = "correct";
-    else remaining[a[i]] = (remaining[a[i]] ?? 0) + 1;
-  }
-  for (let i = 0; i < g.length; i++) {
-    if (result[i] === "correct") continue;
-    if ((remaining[g[i]] ?? 0) > 0) {
-      result[i] = "present";
-      remaining[g[i]]--;
-    }
-  }
-  return result;
+  return guess
+    .toUpperCase()
+    .split("")
+    .map((ch) => {
+      if ((remaining[ch] ?? 0) > 0) {
+        remaining[ch]--;
+        return "present" as const;
+      }
+      return "absent" as const;
+    });
 }
 
 const START_DATE = Date.UTC(2026, 11, 8); // Dec 8, 2026
@@ -87,8 +83,11 @@ app.post<{
   if (onLastChance && guess.length !== answerLen)
     return reply.code(400).send({ error: `Needs ${answerLen} letters` });
 
-  const result = scoreBlind(guess, puzzle.answer);
-  const won = guess.toUpperCase() === puzzle.answer;
+    const won = guess.toUpperCase() === puzzle.answer;
+  const result: LetterStatus[] = won
+    ? Array(guess.length).fill("correct") // win celebration only
+    : scoreLetters(guess, puzzle.answer); // always: in the word or not
+    
   const finished = won || onLastChance;
 
   return {
